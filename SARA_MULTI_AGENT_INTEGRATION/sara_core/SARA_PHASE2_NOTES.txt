@@ -1,0 +1,32 @@
+SARA PHASE 2 — VOICE & HOLOGRAM DASHBOARD
+=========================================
+
+Incremental upgrade of the uploaded SARA/JARVIS foundation project.
+
+Changes:
+1. Manual VOICE capture signals hands-free listening to yield the microphone.
+2. Wake listener checks the manual-capture flag before opening the microphone.
+3. Wake phrase accepts common speech-recognition variants: SARA, SARAH and SAIRA.
+4. Startup greeting is time-aware and queued before hands-free listening begins.
+5. Central reactor is redrawn as a lightweight animated hologram silhouette with signal bars.
+6. Dashboard labels now identify the hologram, wake phrase and Ollama/API connector.
+
+Important:
+- Speech recognition still uses Google's online SpeechRecognition service and needs internet.
+- Edge TTS still needs internet. If it fails, the app may fall back to the installed Windows voice.
+- This is a companion-style interface, not consciousness or human feelings.
+- Existing database schema is preserved; no migration is required.
+- Keep your real .env file local. Never upload it or share API keys.
+
+Install:
+1. Extract this ZIP to a new folder; keep your existing working folder as backup.
+2. Copy your own .env file into the JARVIS_PC_REPAIRED folder if you use one.
+3. Run install.bat only if dependencies are missing.
+4. Start with run.bat.
+5. Test the startup greeting, then say: "Hey SARA, what time is it?"
+6. Test the VOICE button while hands-free is enabled.
+7. If microphone selection is wrong, open Settings and choose the Realtek Microphone Array.
+
+Validation:
+- app.py passed Python syntax parsing.
+- Actual microphone, speaker, internet speech recognition and Ollama testing must be completed on your Windows laptop.

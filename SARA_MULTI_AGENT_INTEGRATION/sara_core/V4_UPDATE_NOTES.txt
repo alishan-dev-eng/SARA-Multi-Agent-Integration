@@ -1,0 +1,39 @@
+S.A.R.A. V4 - HUD INTERFACE + CHAT INPUT FIX
+
+WHAT CHANGED
+- Redesigned the main screen in a futuristic cyan HUD/control-panel style.
+- Message/command input and SEND button are fixed at the bottom of the chat panel.
+- Chat history now scrolls independently and cannot push the composer off-screen.
+- The window size adapts to the available screen resolution.
+- Added a START / CHECK AI button in the header.
+- SARA checks the local Ollama server and reports whether the configured model is present.
+- The START / CHECK AI button attempts to launch `ollama serve` when the server is offline.
+- Existing voice, hands-free, quick actions, chat and learned-command functions are retained.
+
+OLLAMA ERROR: WINERROR 10061
+This usually means that nothing is listening at the configured Ollama address (default:
+http://localhost:11434). Click START / CHECK AI in SARA. If the model is not installed,
+run this in Command Prompt:
+
+    ollama pull qwen2.5:1.5b
+
+If Ollama is not installed, install it from:
+https://ollama.com/download/windows
+
+RUN
+1. Extract this ZIP into a new folder.
+2. If you have your own .env file, copy it into this folder (do not share API keys).
+3. Run install.bat only if this copy does not already have its .venv environment.
+4. Run run.bat.
+5. Type in the MESSAGE / COMMAND INPUT box and press Enter or SEND.
+
+TESTING NOTE
+Python syntax, learned-command parsing/safety checks, ZIP integrity and a Tkinter UI
+preview were checked in the build environment. Actual microphone, Ollama service and
+Windows desktop behavior still need to be tested on the target Windows laptop.
+
+
+V4.1 ADDITIONS
+- Start maximized on Windows where supported.
+- Launcher supports both .venv and .venv312 environments.
+- Installer uses an existing .venv312 when present or creates .venv with Python 3.12.

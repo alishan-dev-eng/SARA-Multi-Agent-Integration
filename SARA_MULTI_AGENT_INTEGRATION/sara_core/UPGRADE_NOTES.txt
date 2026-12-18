@@ -1,0 +1,35 @@
+JARVIS UPGRADE NOTES — FOUNDATION BUILD
+
+Preserved:
+- Original Tkinter interface and visual layout
+- Existing command handlers and application-launch behavior
+- Existing Ollama/OpenAI provider choices
+- Existing speech output and microphone/wake-word flow
+
+Changed:
+- Database is now an optional service at app startup; missing pyodbc or SQL Server should not block ordinary AI chat.
+- SQL connection attempts use a 5-second connection timeout.
+- Conversation and memory writes are best-effort and no longer turn every SQL error into an AI failure.
+- Added get_recent_conversations() to database.py.
+- AI requests now include a bounded recent conversation transcript and saved memories when SQL is available.
+- Improved JARVIS system prompt for concise, natural same-language responses and Roman Urdu.
+- Tk voice preference is checked on the UI thread before speech is queued.
+- Added pyodbc to requirements.txt and documented current behavior/limitations.
+
+Backups:
+- app_original.py and database_original.py are unchanged pre-upgrade copies.
+
+Validation performed in this build environment:
+- Python syntax compilation passed for app.py, database.py and db_test.py.
+- Windows GUI, microphone, SQL Server and Ollama runtime tests still need to be run on the user's Dell laptop.
+
+
+REPAIR UPDATE
+- Prefer the built-in Realtek/Microphone Array microphone automatically when detected.
+- Add microphone lock to prevent overlapping manual and hands-free recording.
+- Pause wake-word recording during request processing and queued speech playback.
+- Speak the startup greeting before hands-free mode starts.
+- Add spoken feedback after a wake word if the follow-up command is not heard.
+- Add configurable JARVIS_MIC_DEVICE_INDEX and JARVIS_STT_LANGUAGE settings.
+- Fall back to Windows speech output if Edge Neural TTS fails.
+- Improve db_test.py connection cleanup and respect the app's SQL connection override.

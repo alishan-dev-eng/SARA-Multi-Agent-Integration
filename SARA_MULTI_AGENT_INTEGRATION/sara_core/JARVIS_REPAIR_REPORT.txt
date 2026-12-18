@@ -1,0 +1,36 @@
+JARVIS PROJECT REPAIR REPORT
+============================
+
+Files preserved:
+- app_original.py and database_original.py remain unchanged.
+- Existing Tkinter interface, command handlers, Ollama/OpenAI options, and SQL memory layer retained.
+
+Repairs made:
+1. Microphone selection:
+   - Automatically prefers a built-in Microphone Array / Realtek input when detected.
+   - Supports JARVIS_MIC_DEVICE_INDEX=auto or a numeric device index.
+   - Adds JARVIS_STT_LANGUAGE configuration (en-US default; ur-PK option).
+
+2. Voice / wake-word coordination:
+   - Adds a shared microphone lock to prevent manual Voice and hands-free listening
+     from opening the microphone at the same time.
+   - Pauses wake-word capture while a request is being processed.
+   - Waits for queued speech to finish before opening the microphone again.
+   - Uses a longer wake phrase capture limit to reduce command cut-offs.
+   - Gives spoken feedback when no command is heard after the wake word.
+
+3. Startup and speech:
+   - Speaks a startup greeting before hands-free listening begins.
+   - Falls back to the installed Windows speech engine if Edge Neural TTS fails.
+   - Keeps Tkinter voice-setting reads on the UI thread.
+
+4. Database diagnostic:
+   - db_test.py now uses the same connection settings as the app, applies the
+     configured short timeout, and closes its connection reliably.
+
+Validation:
+- Python syntax compilation and AST parsing are run during packaging.
+- This build environment cannot validate Windows Tkinter behavior, the laptop's
+  physical microphone, local SQL Server, Ollama service, or Edge TTS network playback.
+- On the Dell laptop, run run.bat and test: startup greeting, "Hey Jarvis, open
+  Notepad", then "Hey Jarvis" followed by a separate spoken command.

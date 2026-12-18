@@ -1,0 +1,9 @@
+# JARVIS Windows desktop dependencies (Python 3.12, 64-bit)
+pyodbc>=5.1.0
+pyttsx3==2.90
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.14
+python-dotenv>=1.0.1
+openai>=1.40.0
+edge-tts>=6.1.12
+pygame>=2.5.2

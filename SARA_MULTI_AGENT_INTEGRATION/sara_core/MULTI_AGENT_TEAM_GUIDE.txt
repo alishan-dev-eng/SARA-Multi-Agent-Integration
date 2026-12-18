@@ -1,0 +1,33 @@
+SARA V5 - LIGHTWEIGHT MULTI-AGENT TEAM
+
+Team mode is opt-in. Normal chat and all existing commands remain unchanged.
+
+Use these in the chat box:
+  team: plan my study timetable
+  team: research options for upgrading my PC
+  team: review this idea and give me a safe plan
+
+The team performs three reasoning stages:
+  1. Planner Agent creates a short plan.
+  2. Specialist Agent prepares the task answer.
+  3. Reviewer Agent checks the draft and returns a final answer.
+
+Default provider is Ollama (TEAM_PROVIDER=ollama), so this mode does not
+require paid API usage. It uses the configured local model and runs agents
+sequentially to reduce memory load on an 8 GB laptop.
+
+Optional cloud providers:
+  TEAM_PROVIDER=gemini   requires GEMINI_API_KEY
+  TEAM_PROVIDER=grok     requires XAI_API_KEY
+  TEAM_PROVIDER=openrouter requires OPENROUTER_API_KEY and OPENROUTER_MODEL
+
+Keys must stay in the user's local .env file. Do not include .env in shared
+ZIP files. Cloud providers may charge or have free quotas; check provider
+billing/limits before use.
+
+Agents only reason and draft. They do not execute desktop commands, edit
+files, send messages, or claim external actions were performed.
+
+This feature is a small opt-in multi-agent workflow, not an autonomous agent
+platform. The Planner/Specialist/Reviewer are sequential calls to one selected
+AI provider/model, not three separate independent model installations.

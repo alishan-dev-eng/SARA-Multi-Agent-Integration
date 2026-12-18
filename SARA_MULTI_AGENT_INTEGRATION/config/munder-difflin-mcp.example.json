@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "sara-local": {
+      "command": "C:\\FULL\\PATH\\TO\\SARA_MULTI_AGENT_INTEGRATION\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\FULL\\PATH\\TO\\SARA_MULTI_AGENT_INTEGRATION\\mcp_bridge\\sara_mcp_server.py"
+      ],
+      "env": {
+        "SARA_ROOT": "C:\\FULL\\PATH\\TO\\SARA_MULTI_AGENT_INTEGRATION\\sara_core"
+      }
+    }
+  }
+}

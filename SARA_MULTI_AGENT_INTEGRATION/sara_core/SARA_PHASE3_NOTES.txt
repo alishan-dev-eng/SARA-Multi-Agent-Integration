@@ -1,0 +1,24 @@
+SARA PHASE 3 — STONIC-STYLE DASHBOARD
+====================================
+
+This build is based on the supplied Phase 2 project.
+
+PHASE 3 UI CHANGES
+- Redesigned the main window into three columns:
+  1) Left: Control Center, Quick Launch, and a basic system snapshot.
+  2) Center: animated hologram and neural-network visualizer.
+  3) Right: SARA chat, Send, Voice, Hands-free, and voice-response toggle.
+- Preserved the existing Phase 2 chat, Ollama/API, database-memory, speech,
+  wake-word, command, and voice-settings methods.
+- Added a live header clock.
+- Kept the interface lightweight using Tkinter and the project's existing
+  dependencies; no new package is required.
+
+IMPORTANT TESTING NOTES
+- The archive passed a Python syntax check.
+- This is a code/package verification only. It has not been run on the user's
+  Windows laptop, microphone, speakers, Ollama server, or API account.
+- Speech recognition and voice output still depend on the existing Phase 2
+  configuration and internet/service availability as applicable.
+- Keep your existing .env file private. Do not share API keys.
+- Extract this ZIP into a NEW folder; do not overwrite the Phase 2 folder.

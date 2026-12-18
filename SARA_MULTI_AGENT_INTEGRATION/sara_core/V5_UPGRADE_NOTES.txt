@@ -1,0 +1,29 @@
+S.A.R.A. HUD V5 - UPGRADE NOTES
+
+Built on the uploaded V4.1 project. Existing UI, local Ollama chat, voice,
+database memory, command teaching, and safe desktop commands are preserved.
+
+Added:
+1. Direct internet search snippets (DuckDuckGo HTML) for:
+   - search the web for <topic>
+   - search online for <topic>
+   - web search <topic>
+   - internet par search <topic>
+   - online search <topic>
+2. Latest news phrases:
+   - latest news
+   - news today / today's news
+   - aaj ki news / aj ki news
+   - latest Pakistan news / latest world news
+   - tell me today's news / what happened today
+3. Roman Urdu aliases for opening Calculator, Paint, File Explorer,
+   Notepad, YouTube, Google, and Gmail.
+4. When web snippets cannot be fetched, SARA opens Google search as fallback.
+
+Notes:
+- Search requires internet access and provider response. The online search can
+  fail due to network restrictions, CAPTCHA, or page format changes.
+- Local Qwen still does not independently browse the web; this feature is
+  a separate search helper.
+- This ZIP is syntax-tested and parser-tested; the full Windows app, voice,
+  and live web connection must be tested on the user's laptop.

@@ -1,0 +1,21 @@
+JARVIS VOICE + CONVERSATION UPGRADE
+
+What changed:
+- Longer speech capture (up to 15 seconds per utterance) so full sentences are less likely to be cut off.
+- Adaptive microphone noise threshold and one-time ambient calibration at hands-free startup.
+- Pakistani English recognition (en-PK), with en-US fallback when speech is not understood.
+- Better pause detection for natural speaking.
+- Prevents the wake listener from reopening the microphone while JARVIS is processing or speaking.
+- Understands combined requests such as: Hey Jarvis, open YouTube and play a song.
+- More conversational system instructions and improved Ollama generation settings.
+
+IMPORTANT AI MODEL NOTE:
+The old qwen2.5:1.5b model is small and cannot reliably produce human-level conversation.
+For a noticeable local improvement on an 8 GB laptop, install qwen2.5:3b and set OLLAMA_MODEL=qwen2.5:3b in your existing .env file.
+Run this in PowerShell from the JARVIS project folder:
+  ollama pull qwen2.5:3b
+Then update the OLLAMA_MODEL line in .env to qwen2.5:3b and restart JARVIS.
+The .env file is intentionally not included in this ZIP, so your private settings remain safe.
+
+Speech recognition uses Google's online speech service and needs internet.
+YouTube opens search results; YouTube playback selection is still controlled by the browser/user.
